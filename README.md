@@ -1,5 +1,7 @@
 # Bellacqua
 
+![Bellacqua gameplay screenshot](Lagoon.png)
+
 Open **Bellacqua.app** on macOS. The entire game runs offline. Click the House card or press 1, then choose two open plots to finish the first charter. The campaign starts with 48 residents, eight houses and a functioning port. All twenty charters lead into continued free play on the same 21 × 21 lagoon.
 
 ## Public services and charters
