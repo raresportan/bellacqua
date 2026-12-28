@@ -1,5 +1,7 @@
 # Bellacqua
 
+A city-building game set on a Venetian lagoon: place houses, bridges and markets, balance taxes, food and services, and complete twenty charters.
+
 [Play in browser](https://raresportan.github.io/bellacqua/)
 
 ![Bellacqua gameplay screenshot](Lagoon.png)
