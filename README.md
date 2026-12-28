@@ -1,5 +1,7 @@
 # Bellacqua
 
+[Play in browser](https://raresportan.github.io/bellacqua/)
+
 ![Bellacqua gameplay screenshot](Lagoon.png)
 
 Open **Bellacqua.app** on macOS. The entire game runs offline. Click the House card or press 1, then choose two open plots to finish the first charter. The campaign starts with 48 residents, eight houses and a functioning port. All twenty charters lead into continued free play on the same 21 Ã— 21 lagoon.
@@ -25,7 +27,7 @@ Each season lasts 24 seconds at normal speed. The ledger shows the next seasonâ€
 - Markets earn three crowns plus two per nearby house. Improving a market, mill, house or fishery doubles its own output.
 - A bridge starts from a bank. Build straight across the other end and keep the sides open. Every plot must stay connected to the bell tower.
 - The building preview shows net changes including effects on neighbouring lots. Planning view reveals the numbers under tall buildings.
-- Progress saves automatically to the local Mac user account. New City asks before replacing your single save.
+- Progress saves automatically in your browser or macOS user account. New City asks before replacing your single save.
 
 ## Controls
 
@@ -40,9 +42,11 @@ Each season lasts 24 seconds at normal speed. The ledger shows the next seasonâ€
 | Z | Undo up to 24 edits within the current season |
 | Space | Pause or resume |
 | M / N | Toggle sound / lantern light |
-| Control Command F | Full screen |
+| Control Command F | Full screen in the Mac app |
 
 ## Build and verification
+
+Run `./build-web.sh` with Python 3 to build the browser game into `dist/`. Serve that directory over HTTP to play locally.
 
 Run `sh build.sh` with the Swift compiler and Python 3 installed on macOS. The Swift shell embeds a local WebKit canvas. All art and music are generated in code. The optional icon rebuild uses `sh make-icon.sh` and Pillow.
 

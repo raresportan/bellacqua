@@ -55,9 +55,21 @@ function fresh(){
  put(0,2,'bridge',1);put(0,3,'park');put(1,3,'shop');put(1,4,'dock')
  return {lots,year:1,quarter:0,tax:1,coins:165,pop:48,mission:0,mute:false,elapsed:0}
 }
+const browserSaveKey='astra-games/bellacqua/save'
+const browserPlay=location.protocol==='http:'||location.protocol==='https:'
 let city=fresh()
-try{if(window.savedBellacqua)city=JSON.parse(atob(window.savedBellacqua))}catch{}
-const save=()=>window.webkit?.messageHandlers.save.postMessage(btoa(JSON.stringify(city)))
+try {
+ if(browserPlay)city=JSON.parse(localStorage.getItem(browserSaveKey))||city
+ else if(window.savedBellacqua)city=JSON.parse(atob(window.savedBellacqua))
+}catch{}
+function save(){
+ const json=JSON.stringify(city)
+ const native=window.webkit?.messageHandlers?.save
+ if(native)native.postMessage(btoa(json))
+ else if(browserPlay){
+  try{localStorage.setItem(browserSaveKey,json)}catch{}
+ }
+}
 const list=()=>Object.values(city.lots),at=(x,y)=>city.lots[key(x,y)]
 function around(p){return dirs.map(([a,b])=>at(p.x+a,p.y+b))}
 function near(p,type){

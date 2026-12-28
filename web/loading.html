@@ -1,0 +1,87 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 43%, #205f69, #102d3a 75%);
+  --load-text: #fff2d6;
+}
+#game-loading .load-art {
+  position: relative;
+  width: 122px;
+  height: 66px;
+  overflow: hidden;
+  border-bottom: 1px solid #82c8ca;
+  background: repeating-linear-gradient(90deg, transparent 0 11px, #82c8ca 11px 20px)
+              0 bottom / 100% 1px no-repeat;
+  animation: bellacqua-ripple 1.8s linear infinite;
+}
+#game-loading .load-art i {
+  position: absolute;
+  left: 37px;
+  bottom: 11px;
+  width: 48px;
+  height: 10px;
+  border-radius: 0 0 20px 20px;
+  background: #d88761;
+  animation: bellacqua-sail 2.2s ease-in-out infinite;
+}
+#game-loading .load-art i::before,
+#game-loading .load-art i::after {
+  content: "";
+  position: absolute;
+  bottom: 13px;
+  height: 29px;
+  background: #fae1a8;
+}
+#game-loading .load-art i::before {
+  left: 6px;
+  width: 16px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+#game-loading .load-art i::after {
+  left: 25px;
+  width: 17px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+@keyframes bellacqua-ripple {
+  to { background-position: -20px bottom; }
+}
+@keyframes bellacqua-sail {
+  0%, 100% { transform: translate(-8px, 0) rotate(-4deg); }
+  50% { transform: translate(8px, -3px) rotate(4deg); }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading" data-surface="canvas" data-fonts="Title Label Prose">
+  <div class="load-art" aria-hidden="true"><i></i></div>
+  <p role="status">Loading Bellacqua…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>
