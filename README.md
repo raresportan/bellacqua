@@ -4,6 +4,10 @@
 
 ![Bellacqua gameplay screenshot](Lagoon.png)
 
+## Install for offline play
+
+Open [the browser game](https://raresportan.github.io/bellacqua/) while online. Use the install option in Chrome or Edge, or **File → Add to Dock** in Safari on Mac. Open the installed game once while online. When **Ready to play offline** appears, the game files are stored on your device and you can launch it without a connection.
+
 Open **Bellacqua.app** on macOS. The entire game runs offline. Click the House card or press 1, then choose two open plots to finish the first charter. The campaign starts with 48 residents, eight houses and a functioning port. All twenty charters lead into continued free play on the same 21 × 21 lagoon.
 
 ## Public services and charters
